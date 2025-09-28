@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Kisan CropCare AI - Smart Farming</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  </head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="/">Kisan CropCare AI</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+          </ul>
+          <a href="/login" class="btn btn-success">Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="hero-section">
+      <div class="container text-center text-white">
+        <h1><span class="gradient-headline">Kisan CropCare AI</span>: Smart Farming for Every Indian Farmer</h1>
+        <p class="lead">Keep your crops healthy and thriving with smart AI and hyperspectral technology.</p>
+        <div class="summary-card">
+          <p>Kisan CropCare AI uses advanced technology to check your fields quickly and accurately. See which parts of your farm need help, get advice for every crop, and manage your land wisely. Smart solutions for better farming, higher profits, and a greener future.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="hyperspectral-analysis-section py-5">
+      <div class="container">
+        <h2 class="section-title text-center mb-4">Overview of <span class="gradient-text">Hyperspectral Analysis</span></h2>
+        <p class="section-subtitle text-center mb-5">Utilising AI technology for proactive pest management in agriculture</p>
+
+        <div class="row feature-boxes justify-content-center">
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="feature-box text-center p-4 rounded shadow">
+              <h3 class="box-title text-uppercase mb-3">Crop Health Detection</h3>
+              <p class="box-info">Identify healthy and diseased crops quickly.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="feature-box text-center p-4 rounded shadow">
+              <h3 class="box-title text-uppercase mb-3">NDVI, NDWI Index Calculation</h3>
+              <p class="box-info">Monitor plant vigor and water status with precision.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="feature-box text-center p-4 rounded shadow">
+              <h3 class="box-title text-uppercase mb-3">Anomaly Detection</h3>
+              <p class="box-info">Spot unusual crop growth patterns early for timely action.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3 mb-4">
+            <div class="feature-box text-center p-4 rounded shadow">
+              <h3 class="box-title text-uppercase mb-3">Phenotyping & Yield Production</h3>
+              <p class="box-info">Track growth traits and estimate crop yields effectively.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="hyperspectral-advantage-section py-5">
+      <div class="container text-center">
+        <h2 class="section-title fade-in-up">Discover The <span class="gradient-text-new">Hyperspectral</span> Advantage</h2>
+        <p class="summary-paragraph fade-in-up">Hyperspectral imaging captures farmland in narrow spectral bands, revealing biophysical and biochemical properties that multispectral sensors miss. By spectrally fingerprinting the Earth, it detects unique details to monitor crop health, identify diseases early, and assess crop types with accuracy, transforming agricultural management.</p>
+
+        <div class="row feature-boxes-new justify-content-center mt-5">
+          <div class="col-md-6 col-lg-5 mb-4">
+            <div class="feature-box-item p-4 rounded shadow fade-in-up">
+              <h3>Benefits of Monitoring Soil Conditions</h3>
+              <p>Monitoring soil condition is essential for maximising crop yield. Healthy soil provides the nutrition and environment for plants to thrive.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-5 mb-4">
+            <div class="feature-box-item p-4 rounded shadow fade-in-up">
+              <h3>Consequences of Neglecting Soil Health</h3>
+              <p>Neglecting soil monitoring can cause major problems. Without insights from modern tech like AI, farmers may struggle to maintain optimal growing conditions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sensors-section py-5">
+      <div class="container text-center">
+        <h2 class="section-title fade-in-up">Sensors Used in <span class="gradient-text-new">Accordance</span></h2>
+        <div class="sensor-grid-container mt-5">
+          <div class="sensor-box p-4 rounded shadow">
+            <h3>Drone</h3>
+            <p>DJI Phantom 4 Multispectral is designed for crop health monitoring using a multispectral camera array, RGB, sunlight sensor, and RTK. Real-time data helps optimize farming.</p>
+          </div>
+          <div class="sensor-box p-4 rounded shadow">
+            <h3>Sensor – RS485</h3>
+            <p>Used in soil/weather stations for real-time moisture, temperature, and NPK monitoring. MODBUS protocol ensures reliable data transmission.</p>
+          </div>
+          <div class="sensor-box p-4 rounded shadow">
+            <h3>Agriculture Application</h3>
+            <p>Hyperspectral imaging enables plant health monitoring and quick disease detection for timely farmer action.</p>
+          </div>
+          <div class="sensor-box p-4 rounded shadow">
+            <h3>Weather Station</h3>
+            <p>Measures on-site climate (temperature, humidity, rainfall, wind). Updates aid proactive irrigation and crop management.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const observerOptions = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-title, .section-subtitle, .feature-box, .summary-paragraph, .feature-box-item').forEach((el, index) => {
+          el.classList.add('fade-in-up');
+          el.style.transitionDelay = `${index * 0.1}s`; /* Sequential animation */
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
+</html>

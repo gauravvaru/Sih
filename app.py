@@ -1,7 +1,7 @@
 import os
 import numpy as np
 import lightgbm as lgb
-from flask import Flask, request, jsonify, render_template, session
+from flask import Flask, request, jsonify, render_template, session, redirect, url_for
 from werkzeug.utils import secure_filename
 import skimage.io as skio
 import torch
@@ -13,6 +13,7 @@ import matplotlib.pyplot as plt
 import time
 from threading import Lock
 import warnings # Added for normHSI function
+import random # For simulating sensor data
 
 # --- Global Lock ---
 calculation_lock = Lock()
@@ -108,6 +109,24 @@ def generate_disease_insights(prediction_result):
     else:
         return "No significant FHB disease detected. Continue regular monitoring and maintain good agricultural practices."
 
+def generate_sensor_insights(sensor_data, role):
+    insights = {}
+    if role == 'farmer':
+        # Provide essential insights for farmers
+        insights['nitrogen'] = "Nitrogen levels are " + ("optimal" if sensor_data['nitrogen'] > 0.6 else "low, consider fertilization.")
+        insights['phosphorus'] = "Phosphorus levels are " + ("good" if sensor_data['phosphorus'] > 0.5 else "suboptimal, may affect root development.")
+        insights['temperature'] = "Soil temperature is " + ("favorable" if 20 < sensor_data['temperature'] < 30 else "outside optimal range.")
+        insights['soil_health'] = "Overall soil health is " + ("excellent" if sensor_data['soil_health'] > 0.7 else "needs improvement, consider organic matter.")
+        insights['potassium'] = "Potassium levels are " + ("sufficient" if sensor_data['potassium'] > 0.55 else "deficient, impacting plant vigor.")
+    else:
+        # Provide accurate values for professionals
+        insights['nitrogen'] = f"{sensor_data['nitrogen']:.2f} %"
+        insights['phosphorus'] = f"{sensor_data['phosphorus']:.2f} %"
+        insights['temperature'] = f"{sensor_data['temperature']:.2f} °C"
+        insights['soil_health'] = f"{sensor_data['soil_health']:.2f} (0-1 scale)"
+        insights['potassium'] = f"{sensor_data['potassium']:.2f} %"
+    return insights
+
 # --- Model Training and Feature Extraction ---
 def get_top_features_and_train_model():
     """
@@ -156,14 +175,67 @@ model = lgb.Booster(model_file='model.txt')
 app = Flask(__name__)
 app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'a_fallback_secret_key_for_dev') # Use environment variable for production
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        email = request.form['email'] # Assuming email is also passed from the form
+        role = request.form['role']
+
+        # For now, accept any credentials and store them
+        # Clear previous session data to prevent history leakage
+        session.pop('last_prediction_data', None)
+        session.pop('last_sensor_data', None)
+
+        session['logged_in'] = True
+        session['username'] = username
+        session['email'] = email
+        session['role'] = role
+        
+        if role == 'farmer':
+            return redirect(url_for('insights'))
+        else: # professional
+            return redirect(url_for('index'))
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.pop('logged_in', None)
+    session.pop('username', None)
+    session.pop('email', None)
+    session.pop('role', None)
+    session.pop('last_prediction_data', None) # Clear prediction data on logout
+    session.pop('last_sensor_data', None) # Clear sensor data on logout
+    return redirect(url_for('login'))
+
 @app.route('/')
+def public_homepage():
+    if session.get('logged_in'):
+        if session.get('role') == 'farmer':
+            return redirect(url_for('insights'))
+        else: # professional
+            return redirect(url_for('index')) # Redirect to FHB detection page for professionals
+    return render_template('public_homepage.html')
+
+@app.route('/index')
 def index():
-    return render_template('index.html')
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    # Professional user sees the main classification page
+    return render_template('index.html', username=session.get('username'), role=session.get('role'))
 
 @app.route('/insights')
 def insights():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
     last_data = session.get('last_prediction_data')
-    return render_template('insights.html', last_data=last_data)
+    return render_template('insights.html', last_data=last_data, username=session.get('username'), role=session.get('role'))
+
+@app.route('/profile')
+def profile():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    return render_template('profile.html', username=session.get('username'), email=session.get('email'), role=session.get('role'))
 
 @app.route('/get_last_prediction_data', methods=['GET'])
 def get_last_prediction_data():
@@ -171,6 +243,22 @@ def get_last_prediction_data():
     if last_data:
         return jsonify(last_data)
     return jsonify({'error': 'No previous prediction data found'}), 404
+
+@app.route('/sensor_data')
+def sensor_data():
+    if not session.get('logged_in'):
+        return redirect(url_for('login'))
+    
+    last_sensor_data = session.get('last_sensor_data')
+    sensor_insights = {}
+    if last_sensor_data:
+        sensor_insights = generate_sensor_insights(last_sensor_data, session.get('role'))
+
+    return render_template('sensor_data.html', 
+                           username=session.get('username'), 
+                           role=session.get('role'),
+                           sensor_data=last_sensor_data,
+                           sensor_insights=sensor_insights)
 
 @app.route('/predict', methods=['POST'])
 def predict():
@@ -186,7 +274,7 @@ def predict():
 
         # Preprocess the image
         img = skio.imread(filepath)
-        img_float = img.astype('float')[:,:,:125]
+        img_float = img.astype('float')[:,:,:101] # Use first 101 bands
         img_tensor = torch.tensor(img_float).permute(2,0,1)
         img_norm = normHSI(img_tensor)
         
@@ -213,6 +301,23 @@ def predict():
         ndvi_insights = generate_ndvi_insights(ndvi_mean)
         disease_insights = generate_disease_insights(result)
 
+        # --- Simulate Sensor Data based on NDVI mean and prediction ---
+        # These are illustrative and can be made more sophisticated
+        nitrogen = random.uniform(0.4, 0.8) + (ndvi_mean * 0.2) # Higher NDVI, slightly higher nitrogen
+        phosphorus = random.uniform(0.3, 0.7) + (1 - prediction[0]) * 0.1 # Lower prediction score (more serious FHB), slightly lower phosphorus
+        temperature = random.uniform(18.0, 32.0)
+        soil_health = random.uniform(0.5, 0.9) + (ndvi_mean * 0.1)
+        potassium = random.uniform(0.45, 0.75) + (ndvi_mean * 0.15)
+        
+        sensor_data_values = {
+            'nitrogen': np.clip(nitrogen, 0, 1),
+            'phosphorus': np.clip(phosphorus, 0, 1),
+            'temperature': np.clip(temperature, 10, 40),
+            'soil_health': np.clip(soil_health, 0, 1),
+            'potassium': np.clip(potassium, 0, 1),
+            'moisture': random.uniform(0.3, 0.7) # Example additional sensor data
+        }
+
         # Store data in session
         session['last_prediction_data'] = {
             'original_filename': filename,
@@ -224,6 +329,7 @@ def predict():
             'ndvi_insights': ndvi_insights,
             'disease_insights': disease_insights
         }
+        session['last_sensor_data'] = sensor_data_values
         
         return jsonify({
             'prediction': result,
@@ -231,7 +337,8 @@ def predict():
             'rx_anomaly_image': rx_path,
             'ndvi_mean': ndvi_mean,
             'ndvi_insights': ndvi_insights,
-            'disease_insights': disease_insights
+            'disease_insights': disease_insights,
+            'sensor_data': sensor_data_values # Include sensor data in the response
         })
 
 if __name__ == '__main__':

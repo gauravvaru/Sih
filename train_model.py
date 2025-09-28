@@ -8,7 +8,7 @@ from datasets import FHB_Dataset, normHSI
 
 def train_and_save_model():
     # Load dataset
-    dataset = FHB_Dataset(data_dir="E:/College/beyond-visible-spectrum-ai-for-agriculture-2024/ICPR01/kaggle", transform=None, noisy=False, rotate=False)
+    dataset = FHB_Dataset(data_dir="data", transform=None, noisy=False, rotate=False)
     dataloader = DataLoader(dataset, batch_size=1, shuffle=True, num_workers=0)
 
     # Perform spectral averaging

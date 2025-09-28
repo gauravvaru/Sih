@@ -1,149 +1,413 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Oswald:wght@400;700&family=Poppins:wght@400;600;700&display=swap');
+
 body {
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  background-color: #202123; /* ChatGPT dark mode background */
+  font-family: 'Montserrat', sans-serif;
+  background-color: #202123; /* Dark background */
   color: #f8f9fa; /* Light text for contrast */
-}
-
-#wrapper {
-  display: flex;
-}
-
-#sidebar-wrapper {
-  min-height: 100vh;
-  margin-left: -15rem;
-  transition: margin .25s ease-out;
-}
-
-#sidebar-wrapper .sidebar-heading {
-  padding: 0.875rem 1.25rem;
-  font-size: 1.2rem;
-}
-
-#sidebar-wrapper .list-group {
-  width: 15rem;
-}
-
-#page-content-wrapper {
-  min-width: 100vw;
-}
-
-#wrapper.toggled #sidebar-wrapper {
-  margin-left: 0;
-}
-
-@media (min-width: 768px) {
-  #sidebar-wrapper {
-    margin-left: 0;
-  }
-
-  #page-content-wrapper {
-    min-width: 0;
-    width: 100%;
-  }
-
-  #wrapper.toggled #sidebar-wrapper {
-    margin-left: -15rem;
-  }
-}
-
-.container-fluid {
-  background: #202123; /* ChatGPT dark mode background */
-  padding: 2.5rem; /* Increased padding */
-  border-radius: 12px; /* More rounded corners */
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Stronger shadow */
-  text-align: center;
-  max-width: 800px; /* Increased max-width */
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-h1 {
-  margin-bottom: 1.5rem;
-  color: #f8f9fa; /* Light color for heading */
-  font-weight: 600; /* Slightly bolder heading */
-}
-#upload-form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
-.custom-file-label {
-  background-color: #40414F; /* ChatGPT dark mode text box color */
-  color: #f8f9fa; /* Light text for contrast */
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-bottom: 1rem;
-  transition: background-color 0.3s;
-  display: flex; /* Use flexbox for vertical centering */
-  align-items: center; /* Center vertically */
-  justify-content: center; /* Center horizontally if needed */
-}
-.custom-file-label:hover {
-  background-color: #50515F; /* Slightly lighter on hover */
-}
-.file-label {
-    color: #f8f9fa; /* Ensure text is visible */
-}
-.custom-file-input {
-  display: none;
-}
-#submit-btn {
-  font-size: 1.1rem; /* Slightly larger button text */
-}
-#result {
-  margin-top: 1.5rem;
-  font-size: 1.3rem; /* Slightly larger result text */
-  font-weight: bold;
-  color: #28a745; /* Green for positive results */
-}
-.text-white {
-    color: #f8f9fa !important;
 }
 
 .navbar {
-    background-color: #343541 !important; /* Darker navbar to compliment the theme */
+  background-color: #343541 !important; /* Darker navbar */
 }
-.navbar-light .navbar-toggler-icon {
-    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba%28255, 255, 255, 0.5%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+
+.navbar-brand {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  color: #28a745 !important; /* Distinct color for the title */
+  font-size: 1.8rem;
 }
-.navbar-light .navbar-toggler {
-    border-color: rgba(255, 255, 255, 0.1) !important;
+
+.hero-section {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('https://media.omya.com/is/image/omyaschweizag/header%20agriculture%20page%3ALandscape?ts=1756819364258&dpr=on,2.625');
+  background-size: cover;
+  background-position: center;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  padding: 20px;
 }
-#image-preview {
-  margin-top: 1rem;
-  max-width: 100%;
-  max-height: 250px; /* Slightly larger preview */
-  border-radius: 8px; /* More rounded image corners */
-  object-fit: contain;
-  border: 1px solid #ced4da; /* Light border for images */
-}
-.spinner-border {
-  display: none;
-  margin: 1rem auto 0;
-}
-#index-graphs {
+
+.hero-section .container {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  margin-top: 1.5rem;
-  width: 100%;
+  height: 100%;
+  text-align: center; /* Center align all content within the container */
 }
-#index-graphs img {
-  max-width: 100%;
-  height: auto;
-  margin-bottom: 1rem;
-  border: 1px solid #ced4da; /* Light border for images */
+
+.hero-section h1 {
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 56px; /* Approximately 56px */
+  font-weight: 800; /* Extra bold */
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+  color: #FFFFFF; /* White color */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Subtle drop shadow */
+}
+
+.hero-section .gradient-headline {
+  background: linear-gradient(to right, #007bff, #28a745); /* Blue-green gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-section .lead {
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-size: 28px; /* Approximately 28px */
+  font-weight: 400; /* Lighter weight */
+  color: #ADD8E6; /* Pale blue or soft white */
+  margin-top: 0;
+  margin-bottom: 2rem; /* Add margin below tagline */
+}
+
+.summary-card {
+  background-color: rgba(0, 0, 0, 0.7); /* Dark, semi-transparent background */
+  border-radius: 12px; /* Rounded rectangle */
+  padding: 25px; /* Generous padding */
+  margin-top: 20px; /* Margin from tagline */
+  max-width: 700px; /* Max width for readability */
+  text-align: center;
+  color: #CCCCCC; /* Light gray color */
+  font-size: 18px; /* Approximately 18px */
+  line-height: 1.6;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Subtle shadow */
+}
+
+.summary-card p {
+  margin-bottom: 0; /* Remove default paragraph margin */
+}
+
+.container {
+  max-width: 960px; /* Standard container width */
+}
+
+.btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+/* Login Page Styling */
+.login-card {
+  background-color: #343541 !important; /* Darker background for the card */
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  padding: 2.5rem; /* Increased padding */
+  max-width: 450px; /* Keep form compact */
+  margin: auto; /* Center the card itself if not using flex parent */
+}
+
+.login-card .kisan-title {
+  font-size: 2.2rem; /* Slightly smaller for login page */
+  margin-bottom: 2rem;
+  color: #28a745;
+}
+
+.login-card .form-group {
+  margin-bottom: 1.5rem; /* Equal margins for form elements */
+}
+
+.login-card label {
+  font-size: 1.1rem; /* Larger font for labels */
+  font-weight: 600;
+  color: #f8f9fa;
+  margin-bottom: 0.5rem;
+}
+
+.login-card .form-control {
+  background-color: #40414F; /* Darker input fields */
+  border: 1px solid #50515F;
+  color: #f8f9fa;
+  padding: 0.75rem 1rem;
   border-radius: 8px;
+  font-size: 1rem;
 }
-</content>
-<task_progress>
-- [x] Extract CSS to a separate file
-- [x] Link the new CSS file in `index.html`
-- [x] Integrate a modern CSS framework (Bootstrap)
-- [x] Enhance visual elements (typography, color palette, layout, interactive elements, background)
-- [ ] Add responsive design considerations
-</task_progress>
+
+.login-card .form-control::placeholder {
+  color: #cccccc;
+}
+
+.login-card .form-control:focus {
+  background-color: #40414F;
+  color: #f8f9fa;
+  border-color: #28a745;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.login-card .btn-primary {
+  background-color: #28a745; /* Visually distinct green button */
+  border-color: #28a745;
+  font-size: 1.2rem; /* Large, readable font for button */
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.login-card .btn-primary:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+/* Hyperspectral Analysis Section - Feature Boxes */
+.feature-boxes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px; /* Equal spacing between boxes */
+  padding: 40px 20px; /* Padding on sides and top/bottom for the container */
+}
+
+.feature-box {
+  width: 260px; /* Fixed width */
+  height: auto; /* Will be adjusted for equal height later if needed, but flex items naturally try to be equal */
+  background-color: #181A20; /* Dark gray */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); /* Soft drop shadow */
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distribute content vertically */
+  align-items: center;
+  text-align: center;
+}
+
+.feature-box:hover {
+  transform: translateY(-8px); /* Slightly lifts */
+  box-shadow: 0 0 0 3px #007bff, 0 8px 16px rgba(0, 0, 0, 0.6); /* Blue accent border/glow */
+}
+
+.feature-box .box-title {
+  color: #FFFFFF; /* White */
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 22px; /* Approximately 22px */
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+}
+
+.feature-box .box-info {
+  color: #AAAAAA; /* Light gray */
+  font-weight: normal;
+  font-size: 16px; /* Approximately 16px */
+  line-height: 1.5; /* Line spacing for readability */
+}
+
+/* Responsive design for feature boxes */
+@media (max-width: 768px) {
+  .feature-boxes {
+    flex-direction: column; /* Stack vertically */
+    align-items: center;
+  }
+  .feature-box {
+    width: 90%; /* Adjust width for smaller screens */
+    max-width: 300px; /* Max width when stacked */
+  }
+}
+
+/* Hyperspectral Advantage Section */
+.hyperspectral-advantage-section {
+  background-color: #0A0A0A;
+  color: #f8f9fa;
+  padding: 8rem 0; /* Generous vertical padding */
+  text-align: center;
+}
+
+.hyperspectral-advantage-section .section-title {
+  font-family: 'Poppins', sans-serif; /* Modern sans-serif font */
+  font-size: 48px; /* Large font size for desktop */
+  font-weight: 700;
+  color: #CCCCCC; /* Soft white */
+  letter-spacing: 1.5px; /* Slightly spaced apart */
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.hyperspectral-advantage-section .section-title .gradient-text-new {
+  background: linear-gradient(to right, #9BC400, #FF8C42, #EF5DA8, #9665DE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.summary-paragraph {
+  font-family: 'Poppins', sans-serif;
+  font-size: 20px; /* Smaller font for summary */
+  color: #AAAAAA; /* Soft gray */
+  max-width: 60%; /* Constrained width for readability */
+  margin: 0 auto 4rem auto; /* Center aligned with spacing above and below */
+  line-height: 1.6;
+}
+
+.feature-boxes-new {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem; /* Spacing between boxes */
+}
+
+.feature-box-item {
+  background-color: #121212; /* Very dark gray */
+  border-radius: 10px; /* Rounded corners */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); /* Subtle shadow */
+  padding: 2.5rem; /* Spacious padding */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 1; /* Allow boxes to grow */
+  max-width: 45%; /* Adjust width for two boxes per row on larger screens */
+  min-width: 300px; /* Minimum width for responsiveness */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.feature-box-item:hover {
+  transform: translateY(-10px); /* Subtle upward shift */
+  box-shadow: 0 0 0 3px #49C26D, 0 5px 20px rgba(0, 0, 0, 0.6); /* Green glow border */
+}
+
+.feature-box-item h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px; /* Bold title */
+  font-weight: 700;
+  color: #49C26D; /* Bright green */
+  margin-bottom: 1rem;
+}
+
+.feature-box-item p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px; /* Light gray content */
+  color: #CCCCCC;
+  line-height: 1.5;
+}
+
+/* Responsive design for feature boxes */
+@media (max-width: 768px) {
+  .feature-box-item {
+    max-width: 90%; /* Stack vertically on narrow screens */
+  }
+  .hyperspectral-advantage-section .section-title {
+    font-size: 36px; /* Adjust font size for smaller screens */
+  }
+  .summary-paragraph {
+    max-width: 85%; /* Adjust width for smaller screens */
+  }
+}
+
+.sensors-section {
+  background-color: #202123; /* Match body background or slightly different */
+  color: #f8f9fa;
+  padding: 6rem 0;
+  text-align: center;
+}
+
+.sensors-section .section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: #CCCCCC;
+  letter-spacing: 1.5px;
+  margin-bottom: 2rem;
+  line-height: 1.2;
+}
+
+.sensors-section .section-title .gradient-text-new {
+  background: linear-gradient(to right, #9BC400, #FF8C42, #EF5DA8, #9665DE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sensor-grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns, equal width */
+  grid-template-rows: repeat(2, 1fr); /* 2 rows, equal height */
+  gap: 0; /* No gaps between boxes */
+  width: 100%; /* Fill section horizontally */
+  height: 600px; /* Fixed height for the container to ensure boxes fill vertically */
+  max-width: 960px; /* Match container width */
+  margin: 0 auto; /* Center the grid container */
+  overflow: hidden; /* Ensure no overflow from rounded corners */
+  border-radius: 10px; /* Apply rounded corners to the container */
+}
+
+.sensor-box {
+  background-color: #181A20; /* Dark background */
+  box-shadow: none; /* Remove individual box shadow, container has it */
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  text-align: center;
+  border: 1px solid #202123; /* Subtle border to define boxes without gaps */
+  box-sizing: border-box; /* Include padding and border in the element's total width and height */
+  transition: none; /* No animation */
+  border-radius: 0; /* Remove individual box rounded corners */
+}
+
+/* Specific border adjustments for each box to maintain clean lines */
+.sensor-grid-container .sensor-box:nth-child(1) {
+  border-top-left-radius: 10px;
+}
+.sensor-grid-container .sensor-box:nth-child(2) {
+  border-top-right-radius: 10px;
+}
+.sensor-grid-container .sensor-box:nth-child(3) {
+  border-bottom-left-radius: 10px;
+}
+.sensor-grid-container .sensor-box:nth-child(4) {
+  border-bottom-right-radius: 10px;
+}
+
+
+.sensor-box h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px; /* Larger font for title */
+  font-weight: bold;
+  color: #FFFFFF; /* White title */
+  margin-bottom: 10px; /* Reduced margin for tighter layout */
+}
+
+.sensor-box p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: #AAAAAA; /* Light gray info */
+  line-height: 1.5;
+  padding: 0 10px; /* Padding for readability */
+}
+
+/* Responsive adjustments for sensor boxes */
+@media (max-width: 768px) {
+  .sensors-section .section-title {
+    font-size: 36px;
+  }
+  .sensor-grid-container {
+    grid-template-columns: repeat(2, 1fr); /* Maintain 2x2 grid on mobile */
+    grid-template-rows: repeat(2, 1fr);
+    height: 500px; /* Adjust height for mobile */
+  }
+}
+
+/* Animations for scroll */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
